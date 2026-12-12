@@ -1,0 +1,167 @@
+/* Border box declaration */
+html {
+  box-sizing: border-box;
+}
+/* inherit border-box on all elements and pseudo-elements */
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  background-color: #ecefe9;
+  color: #202d29;
+  font-family: Arial, Geneva, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: #174b3a;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.wrapper {
+  width: 97%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 0;
+  background-color: #faf9f5;
+}
+
+.intro {
+  margin: 0 4% 20px;
+  padding: 24px;
+  background-color: #223c34;
+  color: #fffdf5;
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 6px;
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  line-height: 1.12;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* grid system */
+.row {
+  display: flex;
+  flex-flow: row wrap;
+  row-gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* each column keeps the same left gutter */
+[class*="col-"] {
+  margin-left: 4%;
+  flex: 0 0 92%;
+  min-width: 0;
+  padding: 14px;
+}
+
+.col-1 {
+  background-color: #dce9e1;
+}
+
+.col-2 {
+  background-color: #f0e7d4;
+}
+
+.col-3 {
+  background-color: #e8dfc8;
+}
+
+.col-4 {
+  background-color: #dce4ea;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  max-width: 225px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.checklist {
+  margin: 20px 4% 0;
+}
+
+.checklist-row {
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist-row li {
+  flex: 1 1 120px;
+  padding: 12px;
+  background-color: #223c34;
+  color: #fffdf5;
+  font-size: 0.9rem;
+}
+
+.checklist-row strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* Tablet Screen Sizes */
+@media only screen and (min-width: 480px) {
+  .col-1,
+  .col-2 {
+    flex-basis: 44%;
+  }
+
+  .row-3 .col-1,
+  .row-5 .finishing {
+    flex-basis: 92%;
+  }
+
+  /* move the middle card above the other two on tablet */
+  .row-5 .finishing {
+    order: -1;
+  }
+}
+
+/* Desktop Sizes */
+@media only screen and (min-width: 768px) {
+  .col-1,
+  .row-3 .col-1 {
+    flex-basis: 20%;
+  }
+
+  .col-2 {
+    flex-basis: 44%;
+  }
+
+  .row-5 .finishing {
+    flex-basis: 44%;
+    order: 0;
+  }
+
+  .col-3 {
+    flex-basis: 68%;
+  }
+}
